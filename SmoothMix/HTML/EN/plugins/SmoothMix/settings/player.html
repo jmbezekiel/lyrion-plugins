@@ -1,0 +1,38 @@
+[% PROCESS settings/header.html %]
+
+[% BLOCK yesno %]
+	<select class="stdedit" name="pref_[% pref %]" id="pref_[% pref %]">
+		<option value="0" [% IF !prefs.$pref %]selected[% END %]>[% 'NO' | string %]</option>
+		<option value="1" [% IF prefs.$pref %]selected[% END %]>[% 'YES' | string %]</option>
+	</select>
+[% END %]
+
+	[% WRAPPER setting title="PLUGIN_SMOOTHMIX_ENABLED" desc="PLUGIN_SMOOTHMIX_ENABLED_DESC" %]
+		[% PROCESS yesno pref="enabled" %]
+	[% END %]
+
+	[% WRAPPER setting title="PLUGIN_SMOOTHMIX_CROSSFADE" desc="PLUGIN_SMOOTHMIX_CROSSFADE_DESC" %]
+		<select class="stdedit" name="pref_crossfade" id="pref_crossfade">
+			<option value="off" [% IF prefs.crossfade == 'off' %]selected[% END %]>[% "PLUGIN_SMOOTHMIX_CROSSFADE_OFF" | string %]</option>
+			<option value="server" [% IF prefs.crossfade == 'server' %]selected[% END %]>[% "PLUGIN_SMOOTHMIX_CROSSFADE_SERVER" | string %]</option>
+			<option value="player" [% IF prefs.crossfade == 'player' %]selected[% END %]>[% "PLUGIN_SMOOTHMIX_CROSSFADE_PLAYER" | string %]</option>
+		</select>
+	[% END %]
+
+	[% WRAPPER setting title="PLUGIN_SMOOTHMIX_FADETIME" desc="PLUGIN_SMOOTHMIX_FADETIME_DESC" %]
+		<input type="text" class="stdedit" name="pref_fadetime" id="pref_fadetime" value="[% prefs.fadetime | html %]" size="5">
+	[% END %]
+
+	[% WRAPPER setting title="PLUGIN_SMOOTHMIX_LEVEL" desc="PLUGIN_SMOOTHMIX_LEVEL_DESC" %]
+		[% PROCESS yesno pref="level" %]
+	[% END %]
+
+	[% WRAPPER setting title="PLUGIN_SMOOTHMIX_TARGET" desc="PLUGIN_SMOOTHMIX_TARGET_DESC" %]
+		<input type="text" class="stdedit" name="pref_target" id="pref_target" value="[% prefs.target | html %]" size="5">
+	[% END %]
+
+	[% WRAPPER setting title="PLUGIN_SMOOTHMIX_TRIM" desc="PLUGIN_SMOOTHMIX_TRIM_DESC" %]
+		[% PROCESS yesno pref="trim" %]
+	[% END %]
+
+[% PROCESS settings/footer.html %]

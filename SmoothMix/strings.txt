@@ -1,0 +1,51 @@
+PLUGIN_SMOOTHMIX
+	EN	SmoothMix
+
+PLUGIN_SMOOTHMIX_DESC
+	EN	Sends a player one fixed audio format (48 kHz, 24 bit) and levels, trims and crossfades tracks on the server as they play. Turn it on per player under Settings > Player > SmoothMix.
+
+PLUGIN_SMOOTHMIX_ENABLED
+	EN	SmoothMix
+
+PLUGIN_SMOOTHMIX_ENABLED_DESC
+	EN	Send everything to this player as 48 kHz, 24 bit FLAC, so that its audio output never has to change format between tracks. The settings below only apply while this is on. Changes take effect from the next track.
+
+PLUGIN_SMOOTHMIX_CROSSFADE
+	EN	Crossfade
+
+PLUGIN_SMOOTHMIX_CROSSFADE_DESC
+	EN	Fades between tracks from different albums. Tracks from the same album always play without a gap. On the server: the fade is mixed here and the player just plays tracks back to back. In the player: the player does the fade itself. While SmoothMix is on, this replaces the player's own crossfade setting.
+
+PLUGIN_SMOOTHMIX_CROSSFADE_OFF
+	EN	Off
+
+PLUGIN_SMOOTHMIX_CROSSFADE_SERVER
+	EN	On the server
+
+PLUGIN_SMOOTHMIX_CROSSFADE_PLAYER
+	EN	In the player
+
+PLUGIN_SMOOTHMIX_FADETIME
+	EN	Crossfade length
+
+PLUGIN_SMOOTHMIX_FADETIME_DESC
+	EN	In seconds, from 1 to 15. The player itself may support less. Shortened automatically for very short tracks.
+
+PLUGIN_SMOOTHMIX_LEVEL
+	EN	Volume leveling
+
+PLUGIN_SMOOTHMIX_LEVEL_DESC
+	EN	Play every track at the same loudness. Each track is measured once, in the background. While this is on, Lyrion's own volume adjustment is not applied to these tracks.
+
+PLUGIN_SMOOTHMIX_TARGET
+	EN	Loudness
+
+PLUGIN_SMOOTHMIX_TARGET_DESC
+	EN	In LUFS, from -30 to -10. Lower is quieter but leaves more room for quiet tracks to be raised.
+
+PLUGIN_SMOOTHMIX_TRIM
+	EN	Trim silence
+
+PLUGIN_SMOOTHMIX_TRIM_DESC
+	EN	Skip silence at the start and end of tracks. Quiet passages within a track are kept.
+

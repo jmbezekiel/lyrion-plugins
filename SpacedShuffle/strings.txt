@@ -1,0 +1,27 @@
+PLUGIN_SPACEDSHUFFLE
+	EN	Spaced Shuffle
+
+PLUGIN_SPACEDSHUFFLE_DESC
+	EN	Mixes one or more playlists in random order, without duplicates, keeping songs from the same album well apart. Can also reorder the current queue.
+
+PLUGIN_SPACEDSHUFFLE_QUEUE
+	EN	Shuffle the current queue
+
+PLUGIN_SPACEDSHUFFLE_PLAYLISTS
+	EN	Mix playlists
+
+PLUGIN_SPACEDSHUFFLE_PLAY
+	EN	Play the selected playlists
+
+PLUGIN_SPACEDSHUFFLE_GAP
+	EN	Songs between the same album
+
+PLUGIN_SPACEDSHUFFLE_DONE
+	EN	Shuffled %s songs
+
+PLUGIN_SPACEDSHUFFLE_NOTHING
+	EN	Nothing to shuffle
+
+PLUGIN_SPACEDSHUFFLE_NONE
+	EN	No saved playlists
+
