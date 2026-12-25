@@ -74,7 +74,8 @@ Open *My Apps > Spaced Shuffle*, on the player or in the web interface:
 - **Mix playlists**: tick the playlists to use, then **Play the selected playlists**.
   Songs that are in more than one are played once.
 - **Shuffle the current queue**: reorders the queue without interrupting the current song.
-- **Songs between the same album**: 20 by default. An album with too many songs for that
+- **Songs between the same album**: 20 by default. Any number from 0 to 500 can be set
+  under *Settings > Advanced > Spaced Shuffle*. An album with too many songs for that
   is spread out as evenly as possible.
 
 From the command line interface or a home automation system:

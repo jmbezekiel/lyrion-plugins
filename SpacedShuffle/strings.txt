@@ -16,6 +16,9 @@ PLUGIN_SPACEDSHUFFLE_PLAY
 PLUGIN_SPACEDSHUFFLE_GAP
 	EN	Songs between the same album
 
+PLUGIN_SPACEDSHUFFLE_GAP_DESC
+	EN	How many other songs to play before another one from the same album, from 0 to 500. An album with too many songs for that is spread out as evenly as possible. Applies from the next shuffle.
+
 PLUGIN_SPACEDSHUFFLE_DONE
 	EN	Shuffled %s songs
 

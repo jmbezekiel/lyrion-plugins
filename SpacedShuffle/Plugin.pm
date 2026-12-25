@@ -34,6 +34,12 @@ sub initPlugin {
 	my $class = shift;
 
 	$prefs->init({ gap => 20, playlists => [] });
+	$prefs->setValidate({ validator => 'intlimit', low => 0, high => 500 }, 'gap');
+
+	if (main::WEBUI) {
+		require Plugins::SpacedShuffle::Settings;
+		Plugins::SpacedShuffle::Settings->new;
+	}
 
 	$class->SUPER::initPlugin(
 		feed   => \&menu,
@@ -124,10 +130,13 @@ sub togglePlaylist {
 
 sub gapMenu {
 	my ($client, $callback) = @_;
+	my $current = $prefs->get('gap');
+	my %choices = map { $_ => 1 } 1, 2, 5, 10, 15, 20, 30, 50, $current;
+
 	$callback->({ items => [ map {
 		my $gap = $_;
 		{
-			name => $gap == $prefs->get('gap') ? "$gap *" : $gap,
+			name => $gap == $current ? "$gap *" : $gap,
 			type => 'link',
 			url  => sub {
 				$prefs->set('gap', $gap);
@@ -135,7 +144,7 @@ sub gapMenu {
 			},
 			nextWindow => 'parent',
 		}
-	} 1, 2, 5, 10, 15, 20, 30, 50 ] });
+	} sort { $a <=> $b } keys %choices ] });
 }
 
 # ---------- commands ----------
