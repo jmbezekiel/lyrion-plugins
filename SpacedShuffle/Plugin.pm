@@ -39,6 +39,10 @@ sub initPlugin {
 	if (main::WEBUI) {
 		require Plugins::SpacedShuffle::Settings;
 		Plugins::SpacedShuffle::Settings->new;
+
+		require Slim::Web::Pages::JS;
+		Slim::Web::Pages->addPageFunction('spacedshuffle-button\.js', \&buttonScript);
+		Slim::Web::Pages::JS->addJSFunction('js-main', 'spacedshuffle-button.js');
 	}
 
 	$class->SUPER::initPlugin(
@@ -264,6 +268,25 @@ sub shuffleQueue {
 }
 
 # ---------- Lyrion's shuffle button ----------
+
+# Added to the scripts of the web interface, whose shuffle button ignores clicks while
+# the player is off. Commands of radio stations (cmd) still need it to be on.
+sub buttonScript {
+	my $script = <<'JS';
+
+if (window.SqueezeJS && SqueezeJS.UI && SqueezeJS.UI.Buttons && SqueezeJS.UI.Buttons.Shuffle) {
+	Ext.override(SqueezeJS.UI.Buttons.Shuffle, {
+		handler: function(){
+			if (!this.cmd)
+				SqueezeJS.Controller.playerControl(['playlist', 'shuffle', (this.state + 1) % 3]);
+			else if (this.power)
+				SqueezeJS.Controller.playerControl(this.cmd);
+		}
+	});
+}
+JS
+	return \$script;
+}
 
 # Makes Lyrion's shuffle by song use our order. Lyrion keeps the original order of the
 # queue and restores it when shuffle is turned off.

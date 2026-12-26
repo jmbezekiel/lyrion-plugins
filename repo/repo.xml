@@ -13,14 +13,14 @@
       <url>https://raw.githubusercontent.com/jmbezekiel/lyrion-plugins/main/repo/SmoothMix-0.1.0.zip</url>
       <sha>4101a471b9f5efd6658e3cc451ac3f6b82f489b1</sha>
     </plugin>
-    <plugin name="SpacedShuffle" version="0.3.0" minTarget="9.0" maxTarget="*" target="unix|mac">
+    <plugin name="SpacedShuffle" version="0.3.1" minTarget="9.0" maxTarget="*" target="unix|mac">
       <title lang="EN">Spaced Shuffle</title>
       <desc lang="EN">Mixes one or more playlists in random order, without duplicates, keeping songs from the same album well apart. Can also reorder the current queue.</desc>
       <creator>jmbezekiel</creator>
       <category>playlists</category>
       <link>https://github.com/jmbezekiel/lyrion-plugins</link>
-      <url>https://raw.githubusercontent.com/jmbezekiel/lyrion-plugins/main/repo/SpacedShuffle-0.3.0.zip</url>
-      <sha>6d4f8672ccc357dc108c4152a9de739c11280920</sha>
+      <url>https://raw.githubusercontent.com/jmbezekiel/lyrion-plugins/main/repo/SpacedShuffle-0.3.1.zip</url>
+      <sha>b49679ab1846cad5e88adb2f761fff9f58b3dc5a</sha>
     </plugin>
   </plugins>
 </extensions>
