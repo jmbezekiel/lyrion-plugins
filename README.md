@@ -7,7 +7,7 @@ Install any of them.
 | --- | --- |
 | **SmoothMix** | Sends a player everything as 48 kHz, 24 bit FLAC, and levels, trims and crossfades tracks as they play |
 | **SpacedShuffle** | Shuffles playlists or the queue so that songs from the same album stay well apart |
-| **Vibes** | Endless random mixes from your own library that share a feel (needs AudioMuse-AI) |
+| **Vibes** | Endless random mixes from your own library that share a feel (early alpha, needs AudioMuse-AI) |
 
 SmoothMix was made for a Squeezebox Boom that locks up when the sample rate or bit
 depth changes between tracks. With it the player only ever sees one format. Nothing
@@ -146,6 +146,9 @@ goes up. GitHub can take a few minutes to serve the new files.
 decides what each process should do. `SpacedShuffle/Shuffle.pm` is the ordering.
 
 ## Vibes
+
+> **Highly experimental.** This is early alpha development. Your mileage may vary, you get
+> what you pay for, caveat emptor, and carpe diem.
 
 Plays random songs from your library that share a feel, and keeps going until you stop it.
 It goes by the sound of the songs, not by their genre tags.
