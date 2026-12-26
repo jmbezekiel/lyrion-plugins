@@ -1,7 +1,7 @@
 package Plugins::SpacedShuffle::Plugin;
 
 # Plays playlists, or reorders the current queue, in random order with songs from the
-# same album kept apart. In the menu of every player and in the web interface, and as
+# same album kept apart. On Lyrion's shuffle button, in the menu of every player and in the web interface, and as
 # commands:
 #
 #   <player> spacedshuffle queue
@@ -33,7 +33,7 @@ my $prefs = preferences('plugin.spacedshuffle');
 sub initPlugin {
 	my $class = shift;
 
-	$prefs->init({ gap => 20, playlists => [] });
+	$prefs->init({ gap => 20, button => 1, playlists => [] });
 	$prefs->setValidate({ validator => 'intlimit', low => 0, high => 500 }, 'gap');
 
 	if (main::WEBUI) {
@@ -50,6 +50,8 @@ sub initPlugin {
 
 	Slim::Control::Request::addDispatch(['spacedshuffle', 'queue'], [1, 0, 0, \&queueCommand]);
 	Slim::Control::Request::addDispatch(['spacedshuffle', 'mix'],   [1, 0, 1, \&mixCommand]);
+
+	hookShuffle();
 }
 
 sub getDisplayName { 'PLUGIN_SPACEDSHUFFLE' }
@@ -83,6 +85,12 @@ sub menu {
 			type => 'link',
 			url  => \&gapMenu,
 		},
+		$prefs->get('button') && $client && Slim::Player::Playlist::shuffle($client) ? {
+			name => cstring($client, 'PLUGIN_SPACEDSHUFFLE_OFF'),
+			type => 'link',
+			url  => \&turnOff,
+			nextWindow => 'parent',
+		} : (),
 	] });
 }
 
@@ -92,6 +100,12 @@ sub result {
 		? sprintf cstring($client, 'PLUGIN_SPACEDSHUFFLE_DONE'), $count
 		: cstring($client, 'PLUGIN_SPACEDSHUFFLE_NOTHING');
 	$callback->({ items => [ { name => $text, type => 'text', showBriefly => 1, popback => 1 } ] });
+}
+
+sub turnOff {
+	my ($client, $callback) = @_;
+	$client->execute(['playlist', 'shuffle', 0]);
+	$callback->({ items => [ { name => cstring($client, 'SHUFFLE_OFF'), type => 'text', showBriefly => 1, popback => 1 } ] });
 }
 
 sub playSelected {
@@ -173,8 +187,26 @@ sub albumOf {
 	return 'folder:' . dirname($track->url);
 }
 
+# The positions of $tracks in a new order.
+sub spacedOrder {
+	my ($tracks, $playing) = @_;
+	return Plugins::SpacedShuffle::Shuffle::order(
+		[ map { albumOf($_) } @$tracks ], $prefs->get('gap'), defined $playing ? albumOf($playing) : undef);
+}
+
+# The current queue with $playing, a position in it, at the top and the rest shuffled.
+sub queueOrder {
+	my ($client, $playing) = @_;
+	my $list   = Slim::Player::Playlist::playList($client);
+	my @rest   = grep { !defined $playing || $_ != $playing } 0 .. $#$list;
+	my @order  = @rest[ spacedOrder([ @$list[@rest] ], defined $playing ? $list->[$playing] : undef) ];
+	unshift @order, $playing if defined $playing;
+	return @order;
+}
+
 sub playMix {
 	my ($client, @ids) = @_;
+	$client = $client->master;
 
 	my (@tracks, %seen);
 	for my $id (@ids) {
@@ -183,33 +215,35 @@ sub playMix {
 	}
 	return 0 unless @tracks;
 
-	my @order = Plugins::SpacedShuffle::Shuffle::order([ map { albumOf($_) } @tracks ], $prefs->get('gap'));
-
-	# Lyrion's own shuffle would undo the order
-	$client->execute(['playlist', 'shuffle', 0]);
-	$client->execute(['playlist', 'loadtracks', 'listRef', [ @tracks[@order] ]]);
+	if ($prefs->get('button')) {
+		Slim::Player::Playlist::shuffle($client, 1);    # shuffled while loading
+	}
+	else {
+		# Lyrion's own shuffle would undo the order
+		$client->execute(['playlist', 'shuffle', 0]);
+		@tracks = @tracks[ spacedOrder(\@tracks) ];
+	}
+	$client->execute(['playlist', 'loadtracks', 'listRef', \@tracks]);
 	return scalar @tracks;
 }
 
 # Moves the playing song to the top and shuffles the rest, without interrupting it.
-# Works like Slim::Player::Playlist::reshuffle(), but changes the queue itself, so
-# that songs can be added later without the order being lost.
 sub shuffleQueue {
 	my $client = shift->master;
-
-	$client->execute(['playlist', 'shuffle', 0]) if Slim::Player::Playlist::shuffle($client);
-
-	my $list  = Slim::Player::Playlist::playList($client);
-	my $count = @$list;
+	my $list   = Slim::Player::Playlist::playList($client);
+	my $count  = @$list;
 	return 0 if $count < 2;
 
-	my @tracks  = map { Slim::Player::Playlist::track($client, $_) || $list->[$_] } 0 .. $count - 1;
-	my $playing = Slim::Player::Source::playingSongIndex($client) || 0;
-	my @rest    = grep { $_ != $playing } 0 .. $count - 1;
-	my @order   = Plugins::SpacedShuffle::Shuffle::order(
-		[ map { albumOf($tracks[$_]) } @rest ], $prefs->get('gap'), albumOf($tracks[$playing]));
-	@order = ($playing, @rest[@order]);
+	if ($prefs->get('button')) {
+		$client->execute(['playlist', 'shuffle', 1]);
+		return $count;
+	}
 
+	# Like Slim::Player::Playlist::reshuffle(), but changes the queue itself, because
+	# Lyrion's shuffle has to stay off here.
+	$client->execute(['playlist', 'shuffle', 0]) if Slim::Player::Playlist::shuffle($client);
+
+	my @order = queueOrder($client, Slim::Player::Source::playingSongIndex($client) || 0);
 	my %newIndex;
 	@newIndex{@order} = 0 .. $#order;
 
@@ -227,6 +261,57 @@ sub shuffleQueue {
 	$client->currentPlaylistUpdateTime(Time::HiRes::time());
 	Slim::Control::Request::notifyFromArray($client, ['playlist', 'shuffle', 0]);
 	return $count;
+}
+
+# ---------- Lyrion's shuffle button ----------
+
+# Makes Lyrion's shuffle by song use our order. Lyrion keeps the original order of the
+# queue and restores it when shuffle is turned off.
+sub hookShuffle {
+	my $command;
+	$command = Slim::Control::Request::addDispatch(['playlist', 'shuffle', '_newvalue'], [1, 0, 0, sub {
+		my $request = shift;
+		my $value   = $request->getParam('_newvalue');
+
+		# The button goes from songs to albums to off. Shuffle by song again instead, so
+		# that every press gives a new order. Turning it off is a separate request.
+		$request->addParam('_newvalue', 1)
+			if $prefs->get('button')
+			&& Slim::Player::Playlist::shuffle($request->client) == 1
+			&& (!defined $value || $value eq '2');
+
+		$command->($request);
+	}]);
+
+	no strict 'refs';
+	no warnings 'redefine';
+
+	my $reshuffle = \&Slim::Player::Playlist::reshuffle;
+	*{'Slim::Player::Playlist::reshuffle'} = sub {
+		my ($client, $restart) = @_;
+		$client = $client->master;
+
+		return $reshuffle->(@_) unless $prefs->get('button')
+			&& Slim::Player::Playlist::shuffle($client) == 1
+			&& Slim::Player::Playlist::count($client) > 1;
+
+		my $playing;
+		if (!$restart) {
+			$playing = Slim::Player::Playlist::shuffleList($client)->[ Slim::Player::Source::playingSongIndex($client) || 0 ];
+			undef $playing if defined $playing && $playing >= Slim::Player::Playlist::count($client);
+		}
+
+		my @order = eval { queueOrder($client, $playing) };
+		if ($@) {
+			$log->error($@);
+			return $reshuffle->(@_);
+		}
+
+		# Lyrion does everything else, and only gets its order from us
+		local *{'Slim::Player::Playlist::fischer_yates_shuffle'} = sub { @{ $_[0] } = @order };
+		local *{'Slim::Player::Playlist::balancedShuffle'}       = sub { [ @order ] };
+		return $reshuffle->(@_);
+	};
 }
 
 1;

@@ -38,7 +38,7 @@ Lyrion installs the plugins straight from this repository and keeps them up to d
 
 5. Turn SmoothMix on for your player: *Settings > Player*, choose the player, choose
    *SmoothMix* from the list of pages, set *SmoothMix* to *Yes* and click *Apply*.
-   Spaced Shuffle needs no setup. It is under *My Apps > Spaced Shuffle*.
+   Spaced Shuffle needs no setup: just press the shuffle button.
 
 If the section in step 3 does not appear, check the address for typing errors and that
 the server can reach the internet.
@@ -97,21 +97,35 @@ change them. It was tested with 9.2.0.
 
 ## SpacedShuffle
 
-Open *My Apps > Spaced Shuffle*, on the player or in the web interface:
+**Press Lyrion's normal shuffle button**, in the web interface, on the remote or on the
+player. Every press gives a new order with songs from the same album kept apart. The
+current song keeps playing and moves to the top. Playlists loaded while shuffle is on are
+shuffled the same way.
+
+To turn shuffle off and get the original order back, use *Turn shuffle off* in the plugin's
+menu.
+
+**The menu** is called *Spaced Shuffle* and is under *My Apps*: on the left side of the home
+page in Lyrion's web interface (click *My Apps* to open the list), or in the home menu of the
+player. It is also at `http://<your server>:9000/plugins/spacedshufflemenu/index.html`.
 
 - **Mix playlists**: tick the playlists to use, then **Play the selected playlists**.
   Songs that are in more than one are played once.
-- **Shuffle the current queue**: reorders the queue without interrupting the current song.
-- **Songs between the same album**: 20 by default. Any number from 0 to 500 can be set
-  under *Settings > Advanced > Spaced Shuffle*. An album with too many songs for that
-  is spread out as evenly as possible.
+- **Shuffle the current queue**: the same as pressing the shuffle button.
+- **Turn shuffle off**: shown while shuffle is on.
+
+**Settings** are under *Settings > Advanced > Spaced Shuffle*:
+
+| Setting | Default | |
+| --- | --- | --- |
+| Use for the shuffle button | Yes | *No* gives Lyrion's shuffle button its normal behaviour back |
+| Songs between the same album | 20 | 0 to 500. An album with too many songs for that is spread out as evenly as possible |
 
 From the command line interface or a home automation system:
 
     <player> spacedshuffle queue
     <player> spacedshuffle mix playlists:<id>,<id>
-
-Lyrion's own shuffle is turned off for the player, since it would undo the order.
+    <player> playlist shuffle 0
 
 ## Development
 

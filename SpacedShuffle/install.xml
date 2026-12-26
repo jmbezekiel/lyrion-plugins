@@ -3,7 +3,7 @@
 	<id>7C0B7B52-3C51-4F5B-8B0B-2E8F6E1D9A63</id>
 	<name>PLUGIN_SPACEDSHUFFLE</name>
 	<module>Plugins::SpacedShuffle::Plugin</module>
-	<version>0.2.0</version>
+	<version>0.3.0</version>
 	<description>PLUGIN_SPACEDSHUFFLE_DESC</description>
 	<creator>jmbezekiel</creator>
 	<optionsURL>plugins/SpacedShuffle/settings.html</optionsURL>

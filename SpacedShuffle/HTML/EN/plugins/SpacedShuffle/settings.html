@@ -1,5 +1,12 @@
 [% PROCESS settings/header.html %]
 
+	[% WRAPPER setting title="PLUGIN_SPACEDSHUFFLE_BUTTON" desc="PLUGIN_SPACEDSHUFFLE_BUTTON_DESC" %]
+		<select class="stdedit" name="pref_button" id="pref_button">
+			<option value="1" [% IF prefs.pref_button %]selected[% END %]>[% 'YES' | string %]</option>
+			<option value="0" [% IF !prefs.pref_button %]selected[% END %]>[% 'NO' | string %]</option>
+		</select>
+	[% END %]
+
 	[% WRAPPER setting title="PLUGIN_SPACEDSHUFFLE_GAP" desc="PLUGIN_SPACEDSHUFFLE_GAP_DESC" %]
 		<input type="text" class="stdedit" name="pref_gap" id="pref_gap" value="[% prefs.pref_gap | html %]" size="5">
 	[% END %]

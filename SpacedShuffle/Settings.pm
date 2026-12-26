@@ -14,7 +14,7 @@ sub page {
 }
 
 sub prefs {
-	return (preferences('plugin.spacedshuffle'), 'gap');
+	return (preferences('plugin.spacedshuffle'), qw(button gap));
 }
 
 1;

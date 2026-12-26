@@ -13,6 +13,15 @@ PLUGIN_SPACEDSHUFFLE_PLAYLISTS
 PLUGIN_SPACEDSHUFFLE_PLAY
 	EN	Play the selected playlists
 
+PLUGIN_SPACEDSHUFFLE_BUTTON
+	EN	Use for the shuffle button
+
+PLUGIN_SPACEDSHUFFLE_BUTTON_DESC
+	EN	Every press of Lyrion's normal shuffle button gives a new order with songs from the same album kept apart. Playlists loaded while shuffle is on are shuffled the same way. To turn shuffle off and get the original order back, use My Apps > Spaced Shuffle > Turn shuffle off.
+
+PLUGIN_SPACEDSHUFFLE_OFF
+	EN	Turn shuffle off
+
 PLUGIN_SPACEDSHUFFLE_GAP
 	EN	Songs between the same album
 
