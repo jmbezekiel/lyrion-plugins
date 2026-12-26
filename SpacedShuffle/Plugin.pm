@@ -43,6 +43,7 @@ sub initPlugin {
 		require Slim::Web::Pages::JS;
 		Slim::Web::Pages->addPageFunction('spacedshuffle-button\.js', \&buttonScript);
 		Slim::Web::Pages::JS->addJSFunction('js-main', 'spacedshuffle-button.js');
+		refreshScripts($class->_pluginDataFor('version'));
 	}
 
 	$class->SUPER::initPlugin(
@@ -286,6 +287,24 @@ if (window.SqueezeJS && SqueezeJS.UI && SqueezeJS.UI.Buttons && SqueezeJS.UI.But
 }
 JS
 	return \$script;
+}
+
+# Browsers keep the scripts of the web interface for a week. Their address contains
+# Lyrion's revision; adding our version to it makes browsers load them again after an
+# update of this plugin.
+sub refreshScripts {
+	my $version = shift;
+
+	no strict 'refs';
+	no warnings 'redefine';
+
+	my $fill = \&Slim::Web::HTTP::filltemplatefile;
+	*{'Slim::Web::HTTP::filltemplatefile'} = sub {
+		my ($path, $params) = @_;
+		return $fill->(@_) unless ref $params eq 'HASH' && ($path || '') =~ m{^/?index\.html$};
+		local $params->{revision} = ($params->{revision} || '') . "-spacedshuffle-$version";
+		return $fill->(@_);
+	};
 }
 
 # Makes Lyrion's shuffle by song use our order. Lyrion keeps the original order of the

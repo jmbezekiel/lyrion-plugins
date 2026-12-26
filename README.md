@@ -103,9 +103,8 @@ current song keeps playing and moves to the top. Playlists loaded while shuffle 
 shuffled the same way.
 
 In the web interface the button also works while the player is off. The remote's button does
-not, because Lyrion ignores most remote buttons then. If the web button does nothing right
-after installing or updating the plugin, reload the page with Ctrl+Shift+R (Cmd+Shift+R on
-a Mac), since browsers keep Lyrion's old scripts for up to a week.
+not, because Lyrion ignores most remote buttons then. Reload the page after installing or
+updating the plugin.
 
 To turn shuffle off and get the original order back, use *Turn shuffle off* in the plugin's
 menu.
