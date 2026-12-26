@@ -16,20 +16,11 @@ is rendered in advance.
 
 Lyrion installs the plugins straight from this repository and keeps them up to date.
 
-1. **Only if you copied the plugins in by hand before:** remove those copies, or Lyrion
-   will keep using them and never update them. Settings are kept.
-
-       sudo rm -r /usr/share/squeezeboxserver/Plugins/SmoothMix
-       sudo rm -r /usr/share/squeezeboxserver/Plugins/SpacedShuffle
-       sudo systemctl restart lyrionmusicserver
-
-   "No such file or directory" just means that there was no copy.
-
-2. Open Lyrion's web interface and go to *Settings > Manage Plugins*. If a page called
+1. Open Lyrion's web interface and go to *Settings > Manage Plugins*. If a page called
    *Before you change plugin settings* appears, tick *I understand the risks and agree*
    and click *Apply*.
 
-3. Scroll down to *Additional Repositories*, paste this address into the empty box, and
+2. Scroll down to *Additional Repositories*, paste this address into the empty box, and
    click *Apply*:
 
    ```
@@ -38,18 +29,18 @@ Lyrion installs the plugins straight from this repository and keeps them up to d
 
    Use exactly this address. The address of the GitHub page does not work.
 
-4. The page now has a section called *jmbezekiel's plugins*. Tick **SmoothMix** and
+3. The page now has a section called *jmbezekiel's plugins*. Tick **SmoothMix** and
    **Spaced Shuffle** there, click *Apply*, and confirm with *OK*.
 
-5. Restart Lyrion, either when it offers to or with
+4. Restart Lyrion, either when it offers to or with
 
        sudo systemctl restart lyrionmusicserver
 
-6. Turn SmoothMix on for your player: *Settings > Player*, choose the player, choose
+5. Turn SmoothMix on for your player: *Settings > Player*, choose the player, choose
    *SmoothMix* from the list of pages, set *SmoothMix* to *Yes* and click *Apply*.
    Spaced Shuffle needs no setup. It is under *My Apps > Spaced Shuffle*.
 
-If the section in step 4 does not appear, check the address for typing errors and that
+If the section in step 3 does not appear, check the address for typing errors and that
 the server can reach the internet.
 
 **Updates.** Lyrion checks once a day. With *Update plugins automatically* ticked on the
