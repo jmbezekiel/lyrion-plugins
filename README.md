@@ -14,13 +14,34 @@ is rendered in advance.
 
 ## Install
 
-Copy the plugin folders into Lyrion's plugin folder and restart it. For the Debian
-package:
+Lyrion can install the plugins from this repository and keep them up to date.
 
-    sudo cp -r SmoothMix SpacedShuffle /usr/share/squeezeboxserver/Plugins/
+1. In Lyrion's web interface, open *Settings > Manage Plugins*. Lyrion may first ask you
+   to accept the risks of third-party plugins.
+2. Under *Additional Repositories*, paste this address into the empty field and click
+   *Apply*:
+
+       https://raw.githubusercontent.com/jmbezekiel/lyrion-plugins/main/repo/repo.xml
+
+   It has to be this address. The address of the GitHub page itself does not work.
+3. **SmoothMix** and **Spaced Shuffle** are now listed under *jmbezekiel's plugins*. Tick
+   the ones you want and click *Apply*.
+4. Restart Lyrion when it asks for it.
+
+*Use unsupported extensions* on the same page is something else (a list kept by the Lyrion
+community) and is not needed.
+
+**Updates.** Lyrion checks once a day. With *Update plugins automatically* ticked it
+downloads new versions by itself and uses them after the next restart. Otherwise it tells
+you that there is an update.
+
+**If you copied the plugins by hand before**, remove those copies first. Lyrion does not
+install or update a plugin that it also finds there:
+
+    sudo rm -r /usr/share/squeezeboxserver/Plugins/SmoothMix /usr/share/squeezeboxserver/Plugins/SpacedShuffle
     sudo systemctl restart lyrionmusicserver
 
-In Docker, mount them at `/lms/Plugins/SmoothMix` and `/lms/Plugins/SpacedShuffle`.
+Settings are kept.
 
 Linux and macOS only. Everything else SmoothMix needs comes with Lyrion.
 
@@ -87,7 +108,12 @@ Lyrion's own shuffle is turned off for the player, since it would undo the order
 
 ## Development
 
-    prove t/
+    prove t/            # run the tests
+    python3 build.py    # package both plugins into repo/
+
+To release a change, raise the version in the plugin's `install.xml`, run `build.py`, then
+commit and push everything including `repo/`. Lyrion only offers an update when the version
+goes up. GitHub can take a few minutes to serve the new files.
 
 `SmoothMix/helper.pl` does the audio work, one process per track. `SmoothMix/Plugin.pm`
 decides what each process should do. `SpacedShuffle/Shuffle.pm` is the ordering.

@@ -6,7 +6,7 @@
 	<version>0.1.0</version>
 	<description>PLUGIN_SMOOTHMIX_DESC</description>
 	<creator>jmbezekiel</creator>
-	<category>playback</category>
+	<category>tools</category>
 	<defaultState>enabled</defaultState>
 	<type>2</type>
 	<targetApplication>

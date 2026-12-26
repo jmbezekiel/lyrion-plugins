@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extensions>
+  <details>
+    <title lang="EN">jmbezekiel's plugins</title>
+  </details>
+  <plugins>
+    <plugin name="SmoothMix" version="0.1.0" minTarget="9.0" maxTarget="*" target="unix|mac">
+      <title lang="EN">SmoothMix</title>
+      <desc lang="EN">Sends a player one fixed audio format (48 kHz, 24 bit) and levels, trims and crossfades tracks on the server as they play. Turn it on per player under Settings &gt; Player &gt; SmoothMix.</desc>
+      <creator>jmbezekiel</creator>
+      <category>tools</category>
+      <link>https://github.com/jmbezekiel/lyrion-plugins</link>
+      <url>https://raw.githubusercontent.com/jmbezekiel/lyrion-plugins/main/repo/SmoothMix-0.1.0.zip</url>
+      <sha>4101a471b9f5efd6658e3cc451ac3f6b82f489b1</sha>
+    </plugin>
+    <plugin name="SpacedShuffle" version="0.2.0" minTarget="9.0" maxTarget="*" target="unix|mac">
+      <title lang="EN">Spaced Shuffle</title>
+      <desc lang="EN">Mixes one or more playlists in random order, without duplicates, keeping songs from the same album well apart. Can also reorder the current queue.</desc>
+      <creator>jmbezekiel</creator>
+      <category>playlists</category>
+      <link>https://github.com/jmbezekiel/lyrion-plugins</link>
+      <url>https://raw.githubusercontent.com/jmbezekiel/lyrion-plugins/main/repo/SpacedShuffle-0.2.0.zip</url>
+      <sha>780b2107410c098a4c65dafcf2fa8c26e37c1d5f</sha>
+    </plugin>
+  </plugins>
+</extensions>
