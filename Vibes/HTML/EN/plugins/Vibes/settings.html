@@ -1,0 +1,35 @@
+[% PROCESS settings/header.html %]
+
+	[% WRAPPER setting title="PLUGIN_VIBES_SERVER" desc="PLUGIN_VIBES_SERVER_DESC" %]
+		<input type="text" class="stdedit" name="pref_server" id="pref_server" value="[% prefs.pref_server | html %]" size="40">
+	[% END %]
+
+	[% WRAPPER setting title="PLUGIN_VIBES_TOKEN" desc="PLUGIN_VIBES_TOKEN_DESC" %]
+		<input type="password" class="stdedit" name="pref_token" id="pref_token" value="[% prefs.pref_token | html %]" size="40" autocomplete="off">
+	[% END %]
+
+	[% WRAPPER setting title="PLUGIN_VIBES_BATCH" desc="PLUGIN_VIBES_BATCH_DESC" %]
+		<input type="text" class="stdedit" name="pref_batch" id="pref_batch" value="[% prefs.pref_batch | html %]" size="5">
+	[% END %]
+
+	[% WRAPPER setting title="PLUGIN_VIBES_GAP" desc="PLUGIN_VIBES_GAP_DESC" %]
+		<input type="text" class="stdedit" name="pref_gap" id="pref_gap" value="[% prefs.pref_gap | html %]" size="5">
+	[% END %]
+
+	[% WRAPPER setting title="PLUGIN_VIBES_LENGTH" desc="PLUGIN_VIBES_LENGTH_DESC" %]
+		<input type="text" class="stdedit" name="pref_minimum" id="pref_minimum" value="[% prefs.pref_minimum | html %]" size="5"> -
+		<input type="text" class="stdedit" name="pref_maximum" id="pref_maximum" value="[% prefs.pref_maximum | html %]" size="5">
+	[% END %]
+
+	[% WRAPPER setting title="PLUGIN_VIBES_SEASONAL" desc="PLUGIN_VIBES_SEASONAL_DESC" %]
+		<select class="stdedit" name="pref_seasonal" id="pref_seasonal">
+			<option value="0" [% IF !prefs.pref_seasonal %]selected[% END %]>[% 'PLUGIN_VIBES_OUT' | string %]</option>
+			<option value="1" [% IF prefs.pref_seasonal %]selected[% END %]>[% 'PLUGIN_VIBES_IN' | string %]</option>
+		</select>
+	[% END %]
+
+	[% WRAPPER setting title="PLUGIN_VIBES_WORDS" desc="PLUGIN_VIBES_WORDS_DESC" %]
+		<input type="text" class="stdedit" name="pref_words" id="pref_words" value="[% prefs.pref_words | html %]" size="40">
+	[% END %]
+
+[% PROCESS settings/footer.html %]

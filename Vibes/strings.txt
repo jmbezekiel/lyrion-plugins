@@ -1,0 +1,165 @@
+PLUGIN_VIBES
+	EN	Vibes
+
+PLUGIN_VIBES_DESC
+	EN	Endless random mixes from your own library that share a feel. Describe the feel, or give songs, albums, artists or playlists as examples. Needs AudioMuse-AI.
+
+PLUGIN_VIBES_SERVER
+	EN	AudioMuse-AI address
+
+PLUGIN_VIBES_SERVER_DESC
+	EN	For example http://192.168.1.10:8000
+
+PLUGIN_VIBES_TOKEN
+	EN	AudioMuse-AI API token
+
+PLUGIN_VIBES_TOKEN_DESC
+	EN	The API token from AudioMuse-AI's setup page. Leave empty if its login is turned off.
+
+PLUGIN_VIBES_BATCH
+	EN	Songs added at a time
+
+PLUGIN_VIBES_BATCH_DESC
+	EN	When fewer than 5 songs are left in the queue, this many are added. From 5 to 100.
+
+PLUGIN_VIBES_GAP
+	EN	Songs between the same artist
+
+PLUGIN_VIBES_GAP_DESC
+	EN	From 0 to 50.
+
+PLUGIN_VIBES_LENGTH
+	EN	Shortest and longest song
+
+PLUGIN_VIBES_LENGTH_DESC
+	EN	In seconds. Leaves out things like spoken interludes. 0 means no limit.
+
+PLUGIN_VIBES_SEASONAL
+	EN	Seasonal music
+
+PLUGIN_VIBES_SEASONAL_DESC
+	EN	Also in the menu, so that you can turn it on and off with the season.
+
+PLUGIN_VIBES_WORDS
+	EN	Words for seasonal music
+
+PLUGIN_VIBES_WORDS_DESC
+	EN	A song is seasonal if one of these, separated by commas, is in its title, album or genre.
+
+PLUGIN_VIBES_IN
+	EN	Allowed
+
+PLUGIN_VIBES_OUT
+	EN	Left out
+
+PLUGIN_VIBES_PLAY
+	EN	Play
+
+PLUGIN_VIBES_PLAYING
+	EN	Playing: %s
+
+PLUGIN_VIBES_STOP
+	EN	Stop adding songs
+
+PLUGIN_VIBES_BADNOW
+	EN	This song doesn't fit (skip it)
+
+PLUGIN_VIBES_GOODNOW
+	EN	More like this song
+
+PLUGIN_VIBES_NEWTEXT
+	EN	New vibe from a description
+
+PLUGIN_VIBES_NEWSONG
+	EN	New vibe from the current song
+
+PLUGIN_VIBES_NEWLIST
+	EN	New vibe from a playlist
+
+PLUGIN_VIBES_NEWTHIS
+	EN	New vibe from this
+
+PLUGIN_VIBES_EXAMPLES
+	EN	Examples
+
+PLUGIN_VIBES_REJECTS
+	EN	Doesn't fit
+
+PLUGIN_VIBES_ADDTEXT
+	EN	Add a description
+
+PLUGIN_VIBES_ADDSONG
+	EN	Add the current song
+
+PLUGIN_VIBES_ADDLIST
+	EN	Add a playlist
+
+PLUGIN_VIBES_REMOVE
+	EN	Remove %s
+
+PLUGIN_VIBES_RANGE
+	EN	Range
+
+PLUGIN_VIBES_CLOSE
+	EN	Close
+
+PLUGIN_VIBES_MEDIUM
+	EN	Medium
+
+PLUGIN_VIBES_WIDE
+	EN	Wide
+
+PLUGIN_VIBES_RENAME
+	EN	Rename
+
+PLUGIN_VIBES_DELETE
+	EN	Delete this vibe
+
+PLUGIN_VIBES_SURE
+	EN	Yes, delete %s
+
+PLUGIN_VIBES_FITS
+	EN	Fits %s
+
+PLUGIN_VIBES_FITSNOT
+	EN	Doesn't fit %s
+
+PLUGIN_VIBES_DONE
+	EN	Added to %s
+
+PLUGIN_VIBES_STARTED
+	EN	%s: %s songs added, more will follow
+
+PLUGIN_VIBES_STOPPED
+	EN	No more songs will be added
+
+PLUGIN_VIBES_CHANGED
+	EN	Noted. The coming songs have been replaced.
+
+PLUGIN_VIBES_NOLISTS
+	EN	No saved playlists
+
+PLUGIN_VIBES_EMPTY
+	EN	This vibe has no examples yet
+
+PLUGIN_VIBES_ERROR_SETUP
+	EN	Enter the address of AudioMuse-AI in the settings of the Vibes plugin first
+
+PLUGIN_VIBES_ERROR_SERVER
+	EN	AudioMuse-AI can't be reached
+
+PLUGIN_VIBES_ERROR_TOKEN
+	EN	AudioMuse-AI refused the API token
+
+PLUGIN_VIBES_ERROR_ANSWER
+	EN	AudioMuse-AI reported an error, see Lyrion's server log
+
+PLUGIN_VIBES_ERROR_NOTHING
+	EN	AudioMuse-AI hasn't analysed any of the examples yet
+
+PLUGIN_VIBES_ERROR_IDS
+	EN	The library was rescanned since the last analysis. Start an analysis in AudioMuse-AI to match them up again.
+
+PLUGIN_VIBES_ERROR_NONE
+	EN	Nothing fits. Try a wider range or fewer songs that don't fit.
+

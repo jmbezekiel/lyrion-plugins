@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / 'repo'
 GITHUB = 'jmbezekiel/lyrion-plugins'
 RAW = f'https://raw.githubusercontent.com/{GITHUB}/main/repo'
-PLUGINS = ('SmoothMix', 'SpacedShuffle')
+PLUGINS = ('SmoothMix', 'SpacedShuffle', 'Vibes')
 
 
 def package(folder):

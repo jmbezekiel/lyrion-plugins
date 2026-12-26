@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<extension>
+	<id>3E5D0C1A-8B7F-4C52-9D36-6A1F0B94E27C</id>
+	<name>PLUGIN_VIBES</name>
+	<module>Plugins::Vibes::Plugin</module>
+	<version>0.1.0</version>
+	<description>PLUGIN_VIBES_DESC</description>
+	<creator>jmbezekiel</creator>
+	<optionsURL>plugins/Vibes/settings.html</optionsURL>
+	<category>playlists</category>
+	<defaultState>enabled</defaultState>
+	<canConflictWithDSTM>1</canConflictWithDSTM>
+	<type>2</type>
+	<targetApplication>
+		<id>Lyrion Music Server</id>
+		<minVersion>9.0</minVersion>
+		<maxVersion>*</maxVersion>
+	</targetApplication>
+</extension>

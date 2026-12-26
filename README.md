@@ -1,12 +1,13 @@
 # Lyrion plugins
 
-Two independent plugins for [Lyrion Music Server](https://lyrion.org) 9.0 or later.
-Install either one or both.
+Three independent plugins for [Lyrion Music Server](https://lyrion.org) 9.0 or later.
+Install any of them.
 
 | Plugin | What it does |
 | --- | --- |
 | **SmoothMix** | Sends a player everything as 48 kHz, 24 bit FLAC, and levels, trims and crossfades tracks as they play |
 | **SpacedShuffle** | Shuffles playlists or the queue so that songs from the same album stay well apart |
+| **Vibes** | Endless random mixes from your own library that share a feel (needs AudioMuse-AI) |
 
 SmoothMix was made for a Squeezebox Boom that locks up when the sample rate or bit
 depth changes between tracks. With it the player only ever sees one format. Nothing
@@ -29,8 +30,8 @@ Lyrion installs the plugins straight from this repository and keeps them up to d
 
    Use exactly this address. The address of the GitHub page does not work.
 
-3. The page now has a section called *jmbezekiel's plugins*. Tick **SmoothMix** and
-   **Spaced Shuffle** there, click *Apply*, and confirm with *OK*.
+3. The page now has a section called *jmbezekiel's plugins*. Tick **SmoothMix**,
+   **Spaced Shuffle** and **Vibes** there, click *Apply*, and confirm with *OK*.
 
 4. Restart Lyrion, either when it offers to or with
 
@@ -38,7 +39,8 @@ Lyrion installs the plugins straight from this repository and keeps them up to d
 
 5. Turn SmoothMix on for your player: *Settings > Player*, choose the player, choose
    *SmoothMix* from the list of pages, set *SmoothMix* to *Yes* and click *Apply*.
-   Spaced Shuffle needs no setup: just press the shuffle button.
+   Spaced Shuffle needs no setup: just press the shuffle button. Vibes has its own
+   [setup](#vibes).
 
 If the section in step 3 does not appear, check the address for typing errors and that
 the server can reach the internet.
@@ -142,3 +144,70 @@ goes up. GitHub can take a few minutes to serve the new files.
 
 `SmoothMix/helper.pl` does the audio work, one process per track. `SmoothMix/Plugin.pm`
 decides what each process should do. `SpacedShuffle/Shuffle.pm` is the ordering.
+
+## Vibes
+
+Plays random songs from your library that share a feel, and keeps going until you stop it.
+It goes by the sound of the songs, not by their genre tags.
+
+### Setup
+
+Vibes needs [AudioMuse-AI](https://github.com/NeptuneHub/AudioMuse-AI) 3.8 or later, which
+listens to every song once. Follow [its instructions](https://github.com/NeptuneHub/AudioMuse-AI#quick-start-deployment-containerized)
+to install it, with these choices on its setup page:
+
+- *DCLAP* must be on. *GTE Lyrics* is not needed, and is by far the slowest part.
+- Give it an *API token*, any long random text.
+- Leave out folders with large files that have a cue sheet. It would fetch the whole file
+  again for each of its songs.
+
+Start its analysis. A large library can take days. Vibes works as soon as a part of
+the analysis is finished, with the songs analysed by then.
+
+Then open *Settings > Manage Plugins* in Lyrion, click the settings of **Vibes**, enter the
+address of AudioMuse-AI, such as `http://192.168.1.10:8000`, and the API token, and click *Apply*.
+
+### Making a vibe
+
+Open *My Apps > Vibes* and choose one of these:
+
+- **New vibe from a description**, such as *warm mellow acoustic with soft vocals*
+- **New vibe from the current song**
+- **New vibe from a playlist**
+
+Or open the context menu of any song, album, artist or playlist and choose *Vibes > New vibe
+from this*. Add more examples the same way with *Fits ...*. Five to ten songs or a few albums
+that really have the feel work better than one. For artists who changed their style
+over the years, use albums instead of the artist.
+
+### Playing
+
+Open the vibe and choose **Play**. It replaces the queue with 20 songs and adds more before they
+run out. While it plays, the Vibes menu also has:
+
+- **This song doesn't fit (skip it)**: skips it, never plays it in this vibe again, and avoids
+  songs that sound more like it than like your examples
+- **More like this song**: makes it an example
+- **Stop adding songs**
+
+Loading something else into the queue ends the vibe.
+
+| In the menu of a vibe | |
+| --- | --- |
+| Examples, Doesn't fit | Shows, adds and removes songs, albums, artists, playlists and descriptions |
+| Range | *Close*, *Medium* or *Wide*: picks from the best 150, 500 or 1500 matches, fewer in a small library |
+
+An album, artist or playlist under *Doesn't fit* never plays in that vibe.
+
+**Seasonal music** is left out of all vibes until you allow it in the Vibes menu. It is
+recognised by words in the title, album or genre, which you can change in the settings.
+
+The settings also have the number of songs between the same artist (8) and the shortest and
+longest song (1 to 20 minutes). The last 300 songs of a vibe are not picked again if there are
+enough others.
+
+If Lyrion's library is cleared and rescanned, run the analysis in AudioMuse-AI again, because
+all songs get new numbers. Vibes tells you when that is needed. Your vibes are kept.
+
+Commands: `vibes list`, and for a player `vibes play <id>`, `vibes like`, `vibes dislike` and
+`vibes stop`.

@@ -22,5 +22,14 @@
       <url>https://raw.githubusercontent.com/jmbezekiel/lyrion-plugins/main/repo/SpacedShuffle-0.3.2.zip</url>
       <sha>97774bf91cb0fbe4f3a718bcda4a7e1f6cf08df5</sha>
     </plugin>
+    <plugin name="Vibes" version="0.1.0" minTarget="9.0" maxTarget="*" target="unix|mac">
+      <title lang="EN">Vibes</title>
+      <desc lang="EN">Endless random mixes from your own library that share a feel. Describe the feel, or give songs, albums, artists or playlists as examples. Needs AudioMuse-AI.</desc>
+      <creator>jmbezekiel</creator>
+      <category>playlists</category>
+      <link>https://github.com/jmbezekiel/lyrion-plugins</link>
+      <url>https://raw.githubusercontent.com/jmbezekiel/lyrion-plugins/main/repo/Vibes-0.1.0.zip</url>
+      <sha>6abf6a79e3be161a925e28ebcca8ee6fdbb7839d</sha>
+    </plugin>
   </plugins>
 </extensions>
