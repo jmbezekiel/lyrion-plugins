@@ -14,34 +14,50 @@ is rendered in advance.
 
 ## Install
 
-Lyrion can install the plugins from this repository and keep them up to date.
+Lyrion installs the plugins straight from this repository and keeps them up to date.
 
-1. In Lyrion's web interface, open *Settings > Manage Plugins*. Lyrion may first ask you
-   to accept the risks of third-party plugins.
-2. Under *Additional Repositories*, paste this address into the empty field and click
-   *Apply*:
+1. **Only if you copied the plugins in by hand before:** remove those copies, or Lyrion
+   will keep using them and never update them. Settings are kept.
 
-       https://raw.githubusercontent.com/jmbezekiel/lyrion-plugins/main/repo/repo.xml
+       sudo rm -r /usr/share/squeezeboxserver/Plugins/SmoothMix
+       sudo rm -r /usr/share/squeezeboxserver/Plugins/SpacedShuffle
+       sudo systemctl restart lyrionmusicserver
 
-   It has to be this address. The address of the GitHub page itself does not work.
-3. **SmoothMix** and **Spaced Shuffle** are now listed under *jmbezekiel's plugins*. Tick
-   the ones you want and click *Apply*.
-4. Restart Lyrion when it asks for it.
+   "No such file or directory" just means that there was no copy.
+
+2. Open Lyrion's web interface and go to *Settings > Manage Plugins*. If a page called
+   *Before you change plugin settings* appears, tick *I understand the risks and agree*
+   and click *Apply*.
+
+3. Scroll down to *Additional Repositories*, paste this address into the empty box, and
+   click *Apply*:
+
+   ```
+   https://raw.githubusercontent.com/jmbezekiel/lyrion-plugins/main/repo/repo.xml
+   ```
+
+   Use exactly this address. The address of the GitHub page does not work.
+
+4. The page now has a section called *jmbezekiel's plugins*. Tick **SmoothMix** and
+   **Spaced Shuffle** there, click *Apply*, and confirm with *OK*.
+
+5. Restart Lyrion, either when it offers to or with
+
+       sudo systemctl restart lyrionmusicserver
+
+6. Turn SmoothMix on for your player: *Settings > Player*, choose the player, choose
+   *SmoothMix* from the list of pages, set *SmoothMix* to *Yes* and click *Apply*.
+   Spaced Shuffle needs no setup. It is under *My Apps > Spaced Shuffle*.
+
+If the section in step 4 does not appear, check the address for typing errors and that
+the server can reach the internet.
+
+**Updates.** Lyrion checks once a day. With *Update plugins automatically* ticked on the
+*Manage Plugins* page it downloads new versions by itself and uses them after the next
+restart. Otherwise it tells you that there is an update.
 
 *Use unsupported extensions* on the same page is something else (a list kept by the Lyrion
 community) and is not needed.
-
-**Updates.** Lyrion checks once a day. With *Update plugins automatically* ticked it
-downloads new versions by itself and uses them after the next restart. Otherwise it tells
-you that there is an update.
-
-**If you copied the plugins by hand before**, remove those copies first. Lyrion does not
-install or update a plugin that it also finds there:
-
-    sudo rm -r /usr/share/squeezeboxserver/Plugins/SmoothMix /usr/share/squeezeboxserver/Plugins/SpacedShuffle
-    sudo systemctl restart lyrionmusicserver
-
-Settings are kept.
 
 Linux and macOS only. Everything else SmoothMix needs comes with Lyrion.
 
